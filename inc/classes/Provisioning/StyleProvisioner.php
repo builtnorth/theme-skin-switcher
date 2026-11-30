@@ -8,9 +8,9 @@
  * Registers the WP-CLI command used to manage skin variations.
  *
  * WP-CLI (write operations):
- *   lando wp theme-skin-switcher set-style <slug>
- *   lando wp theme-skin-switcher list-styles
- *   lando wp theme-skin-switcher get-style
+ *   camp wp theme-skin-switcher set-style <slug>
+ *   camp wp theme-skin-switcher list-styles
+ *   camp wp theme-skin-switcher get-style
  *
  * REST API (read-only): see {@see \KitarisModule\ThemeSkinSwitcher\RestAPI\StyleRoute}.
  *   GET /wp-json/theme-skin-switcher/v1/style
@@ -54,7 +54,7 @@ class StyleProvisioner
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     lando wp theme-skin-switcher set-style fresh
+	 *     camp wp theme-skin-switcher set-style fresh
 	 *
 	 * @subcommand set-style
 	 *
@@ -66,7 +66,7 @@ class StyleProvisioner
 		unset($assoc_args);
 
 		if (empty($args[0])) {
-			\WP_CLI::error('Please provide a style slug. Run `lando wp theme-skin-switcher list-styles` to see available options.');
+			\WP_CLI::error('Please provide a style slug. Run `camp wp theme-skin-switcher list-styles` to see available options.');
 		}
 
 		$slug = sanitize_key($args[0]);
@@ -89,7 +89,7 @@ class StyleProvisioner
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     lando wp theme-skin-switcher get-style
+	 *     camp wp theme-skin-switcher get-style
 	 *
 	 * @subcommand get-style
 	 *
@@ -114,7 +114,7 @@ class StyleProvisioner
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     lando wp theme-skin-switcher list-styles
+	 *     camp wp theme-skin-switcher list-styles
 	 *
 	 * @subcommand list-styles
 	 *

@@ -19,7 +19,7 @@ $_root      = dirname( __DIR__, 3 );
 $_tests_dir = getenv( 'WP_TESTS_DIR' ) ?: $_root . '/vendor/wp-phpunit/wp-phpunit';
 
 if ( ! file_exists( $_tests_dir . '/includes/functions.php' ) ) {
-	echo "Could not find the WordPress test library. Run the tests with `lando test`.\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CLI output
+	echo "Could not find the WordPress test library. Run the tests from the monorepo root with `make test-package PKG=kitaris-module-theme-skin-switcher`.\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CLI output
 	exit( 1 );
 }
 
